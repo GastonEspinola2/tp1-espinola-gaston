@@ -7,7 +7,6 @@ export class Futbol extends Deporte {
   }
 
   validar(equipo: Equipo): boolean {
-    // Podrías agregar más reglas específicas de fútbol aquí (p.ej., al menos 1 arquero).
     return this.validarCupos(equipo);
   }
 }

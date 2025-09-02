@@ -7,7 +7,6 @@ export class Basquet extends Deporte {
   }
 
   validar(equipo: Equipo): boolean {
-    // Reglas específicas de básquet si quisieras (p.ej., posiciones).
     return this.validarCupos(equipo);
   }
 }

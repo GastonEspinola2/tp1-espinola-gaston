@@ -11,10 +11,8 @@ export abstract class Deporte {
     }
   }
 
-  /** Cada deporte define sus reglas de validación del equipo */
   abstract validar(equipo: Equipo): boolean;
 
-  /** Regla base: 1..maxPorEquipo */
   protected validarCupos(equipo: Equipo): boolean {
     const cant = equipo.cantidad;
     return cant >= 1 && cant <= this.maxPorEquipo;

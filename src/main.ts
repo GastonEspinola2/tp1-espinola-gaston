@@ -1,4 +1,3 @@
-// src/main.ts
 import { Jugador } from "./models/Jugador.js";
 import { Equipo } from "./models/Equipo.js";
 import { Futbol } from "./models/Futbol.js";
@@ -29,10 +28,9 @@ function presentarTabla(titulo: string, filas: ReturnType<Torneo["tabla"]>) {
   }
 }
 
-// Campeón + plantel (seguro con noUncheckedIndexedAccess)
 function anunciarCampeon(torneo: Torneo, deporte: Futbol | Basquet) {
   const tabla = torneo.tabla(deporte);
-  const campeon = tabla.at(0); // Stats | undefined
+  const campeon = tabla.at(0);
   if (!campeon) {
     console.log(`\n( No hay equipos inscriptos en ${deporte.nombre} )`);
     return;
@@ -40,11 +38,9 @@ function anunciarCampeon(torneo: Torneo, deporte: Futbol | Basquet) {
 
   console.log(`\nCampeón de ${deporte.nombre}: ${campeon.equipo.nombre} (${campeon.pts} pts, DG ${campeon.dg})`);
 
-  // 👥 Nombres de los jugadores del equipo campeón
   const nombres = campeon.equipo.listarIntegrantes();
   console.log(`Plantel campeón (${nombres.length}): ${nombres.join(", ")}`);
 
-  // Podio opcional
   const podio = tabla.slice(0, 3);
   if (podio.length > 1) {
     console.log("Podio:");
@@ -55,34 +51,30 @@ function anunciarCampeon(torneo: Torneo, deporte: Futbol | Basquet) {
 }
 
 function main() {
-  console.log("Bienvenidos a la Copa Intercolegial");
+  console.log("Bienvenidos a la Copa de Futbol y Basquet");
 
-  const futbol = new Futbol();   // 11 por equipo
-  const basquet = new Basquet(); // 5 por equipo
-  const torneo = new Torneo("T-001", "Copa Intercolegial");
+  const futbol = new Futbol();
+  const basquet = new Basquet();
+  const torneo = new Torneo("T-001", "Copa de Futbol y Basquet");
 
-  // ====== Equipos de FÚTBOL (4 equipos) ======
   const tigres  = new Equipo("Tigres",  crearJugadores(11, "TIG"));
   const leones  = new Equipo("Leones",  crearJugadores(11, "LEO"));
   const pumas   = new Equipo("Pumas",   crearJugadores(11, "PUM"));
   const coyotes = new Equipo("Coyotes", crearJugadores(11, "COY"));
   [tigres, leones, pumas, coyotes].forEach(e => torneo.inscribirEquipo(futbol, e));
 
-  // ====== Equipos de BÁSQUET (4 equipos) ======
   const halcones = new Equipo("Halcones", crearJugadores(5, "HAL", "base"));
   const zorros   = new Equipo("Zorros",   crearJugadores(5, "ZOR", "alero"));
   const toros    = new Equipo("Toros",    crearJugadores(5, "TOR"));
   const linces   = new Equipo("Linces",   crearJugadores(5, "LIN"));
   [halcones, zorros, toros, linces].forEach(e => torneo.inscribirEquipo(basquet, e));
 
-  // ====== Generar fixture completo (todos contra todos) ======
-  const fechasFutbol  = torneo.generarFixtureRoundRobin(futbol);   // 4 equipos → 3 fechas
-  const fechasBasquet = torneo.generarFixtureRoundRobin(basquet);  // 4 equipos → 3 fechas
+  const fechasFutbol  = torneo.generarFixtureRoundRobin(futbol);
+  const fechasBasquet = torneo.generarFixtureRoundRobin(basquet);
 
   console.log(`Se programaron ${fechasFutbol} fechas de Fútbol y ${fechasBasquet} fechas de Básquet.\n`);
   console.log("El torneo comienza... ¡suerte a todos!\n");
 
-  // ====== Jugar TODAS las fechas de cada deporte ======
   for (let f = 1; f <= fechasFutbol; f++) {
     console.log(`=== Fecha ${f} – Fútbol ===`);
     torneo.jugarFecha(futbol, f);
@@ -99,7 +91,6 @@ function main() {
     console.log();
   }
 
-  // ====== Campeones + planteles ======
   anunciarCampeon(torneo, futbol);
   anunciarCampeon(torneo, basquet);
 

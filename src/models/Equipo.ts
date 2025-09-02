@@ -27,7 +27,6 @@ export class Equipo implements ICompetidor {
     return this.#jugadores.size;
   }
 
-  /** Uso interno (validaciones): copia segura de jugadores */
   getIntegrantes(): readonly Jugador[] {
     return Array.from(this.#jugadores.values());
   }
